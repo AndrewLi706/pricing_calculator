@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>套件定价拆分器</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>农机自动导航套件定价拆分</h1>
+        <p class="subtitle">
+          读取 Excel 或文本输入，按规则拆分部件价格，并导出 TXT/Excel。
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>1. 输入数据</h2>
+        <div class="grid two">
+          <div>
+            <label class="label" for="excelFile">Excel 文件</label>
+            <input id="excelFile" type="file" accept=".xlsx,.xls" />
+            <div class="help">
+              默认读取第一个工作表。总价默认取列 <strong>CD</strong>。
+            </div>
+          </div>
+          <div>
+            <label class="label" for="textInput">文本输入（表格/块状）</label>
+            <textarea
+              id="textInput"
+              rows="6"
+              placeholder="套件型号	价格区间	总价 或 AT2: 1-19:2100"
+            ></textarea>
+            <div class="help">按套件分块输入，每个套件 4 个区间：1-19/20-49/50-99/100-10000。</div>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div>
+            <label class="label" for="colKit">套件型号列</label>
+            <input id="colKit" type="text" value="A" />
+          </div>
+          <div>
+            <label class="label" for="colTier">价格区间列</label>
+            <input id="colTier" type="text" value="B" />
+          </div>
+          <div>
+            <label class="label" for="colTotal">总价列</label>
+            <input id="colTotal" type="text" value="CD" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="loadSample" class="secondary">载入示例</button>
+        </div>
+        <div id="inputStatus" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. 规则配置（JSON）</h2>
+        <div class="grid two">
+          <div>
+            <label class="label" for="rangeInput">补充说明 / 指定价格范围</label>
+            <textarea
+              id="rangeInput"
+              rows="6"
+              placeholder="格式一：套件型号,部件,最小,最大&#10;AT2,线束,120,260&#10;格式二：部件,最小,最大（作用于全部套件）&#10;电台天线,18,25"
+            ></textarea>
+            <div class="help">
+              仅用于限制部件价格范围，不会写入输出表格。
+            </div>
+          </div>
+        </div>
+        <textarea id="configInput" rows="16"></textarea>
+        <div class="actions">
+          <button id="resetConfig" class="secondary">恢复默认配置</button>
+        </div>
+        <div id="configStatus" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. 计算与输出</h2>
+        <div class="actions">
+          <button id="computeBtn">开始计算</button>
+          <button id="downloadTxt" class="secondary" disabled>下载 TXT</button>
+          <button id="downloadExcel" class="secondary" disabled>导出 Excel</button>
+        </div>
+        <div id="computeStatus" class="status"></div>
+        <div class="table-wrap">
+          <table id="outputTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
